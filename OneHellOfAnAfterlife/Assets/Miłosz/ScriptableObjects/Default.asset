@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Default
   m_EditorClassIdentifier: Assembly-CSharp::ItemStats
   sprites: []
-  itemType: 0
+  itemType: 1
   description: Testowy opis
   height: 1
   width: 1

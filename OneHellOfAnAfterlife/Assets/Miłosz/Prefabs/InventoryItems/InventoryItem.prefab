@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 1542183317402653089}
   - component: {fileID: 7412181520339093027}
   - component: {fileID: 2251088622615780099}
+  - component: {fileID: 7336673063789999705}
+  - component: {fileID: 4768443881584564007}
   m_Layer: 5
   m_Name: InventoryItem
   m_TagString: Untagged
@@ -88,3 +90,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f2469e87781083459268b03412fd832, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemScript
+--- !u!225 &7336673063789999705
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6777957601509354017}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 1
+--- !u!114 &4768443881584564007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6777957601509354017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cd94a4e78e727d48ab56fdee66a1a0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryItemScript
+  id: 
