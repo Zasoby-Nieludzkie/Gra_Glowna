@@ -9,15 +9,19 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float rotationSpeed = 10f;
     [SerializeField] private float gravity = -9.81f;
     
-    public PlayerSprintState SprintState{get; private set;}
-    public PlayerIdleState IdleState{get; private set;}
-    public PlayerWalkState WalkState{get; private set;}
-
+    
     private PlayerBaseState _currentState;
     private CharacterController _characterController;
     private Transform _cameraTransform;
     private float _verticalVelocity;
+    
+    public PlayerSprintState SprintState{get; private set;}
+    public PlayerIdleState IdleState{get; private set;}
+    public PlayerWalkState WalkState{get; private set;}
+
+
     public PlayerInputReader Input { get;private set; }
+    public Animator Animator { get;private set; }
     
     public float WalkSpeed => walkSpeed;
     public float SprintSpeed => sprintSpeed;
@@ -27,6 +31,7 @@ public class PlayerMovement : MonoBehaviour
     {
         _characterController =  GetComponent<CharacterController>();
         Input = GetComponent<PlayerInputReader>();
+        Animator = GetComponentInChildren<Animator>();
         _cameraTransform = Camera.main.transform;
     }
 

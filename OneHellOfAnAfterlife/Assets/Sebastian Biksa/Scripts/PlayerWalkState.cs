@@ -6,6 +6,7 @@ public class PlayerWalkState:PlayerBaseState
 
     public override void Enter()
     {
+        player.Animator.CrossFadeInFixedTime("Walk", 0.1f);
         Debug.Log("walk state");
     }
 

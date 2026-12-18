@@ -8,6 +8,7 @@ public class PlayerSprintState : PlayerBaseState
 
     public override void Enter()
     {
+        player.Animator.CrossFadeInFixedTime("Sprint", 0.1f);
         Debug.Log("sprint state");
     }
 

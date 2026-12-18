@@ -7,6 +7,7 @@ public class PlayerIdleState : PlayerBaseState
     public override void Enter()
     {
         Debug.Log("idle state");
+        player.Animator.CrossFadeInFixedTime("Idle", 0.1f);
     }
 
     public override void Update()
