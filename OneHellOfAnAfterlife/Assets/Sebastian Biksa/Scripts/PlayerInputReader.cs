@@ -33,7 +33,6 @@ public class PlayerInputReader : MonoBehaviour, PlayerInputActions.IPlayerAction
     public void OnSprint(InputAction.CallbackContext cntxt)
     {
         IsSprinting = cntxt.ReadValueAsButton();
-        Debug.Log("cokolwiek");
     }
 
     public void OnMovement(InputAction.CallbackContext cntxt)
