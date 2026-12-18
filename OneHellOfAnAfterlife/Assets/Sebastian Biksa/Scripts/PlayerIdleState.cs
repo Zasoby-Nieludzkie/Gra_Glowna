@@ -6,8 +6,13 @@ public class PlayerIdleState : PlayerBaseState
 
     public override void Enter()
     {
+        player.Input.OnJumpPressed += HandleJump; 
         Debug.Log("idle state");
         player.Animator.CrossFadeInFixedTime("Idle", 0.1f);
+    }
+    public override void Exit()
+    {
+        player.Input.OnJumpPressed -= HandleJump;
     }
 
     public override void Update()
@@ -24,4 +29,12 @@ public class PlayerIdleState : PlayerBaseState
             return;
         }
     }
+
+
+
+    private void HandleJump()
+    {
+        if (player.IsGrounded) player.SwitchState(player.JumpState);
+    }
 }
+

@@ -7,6 +7,7 @@ public class PlayerInputReader : MonoBehaviour, PlayerInputActions.IPlayerAction
 
     public bool IsSprinting { get;private set; }
     public Vector2 MoveInput{get;private set;}
+    public event Action OnJumpPressed;
     
     private PlayerInputActions inputActions;
 
@@ -39,5 +40,13 @@ public class PlayerInputReader : MonoBehaviour, PlayerInputActions.IPlayerAction
     
     {
         MoveInput = cntxt.ReadValue<Vector2>();
+    }
+
+    public void OnJump(InputAction.CallbackContext cntxt)
+    {
+        if (cntxt.performed)
+        {
+            OnJumpPressed?.Invoke();
+        }
     }
 }

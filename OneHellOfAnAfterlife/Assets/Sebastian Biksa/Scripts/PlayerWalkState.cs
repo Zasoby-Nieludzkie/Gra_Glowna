@@ -6,8 +6,13 @@ public class PlayerWalkState:PlayerBaseState
 
     public override void Enter()
     {
+        player.Input.OnJumpPressed += HandleJump;
         player.Animator.CrossFadeInFixedTime("Walk", 0.1f);
         Debug.Log("walk state");
+    }
+    public override void Exit()
+    {
+        player.Input.OnJumpPressed -= HandleJump;
     }
 
     public override void Update()
@@ -24,5 +29,10 @@ public class PlayerWalkState:PlayerBaseState
             return;
         }
 
+    }
+    
+    private void HandleJump()
+    {
+        if(player.IsGrounded) player.SwitchState(player.JumpState);
     }
 }

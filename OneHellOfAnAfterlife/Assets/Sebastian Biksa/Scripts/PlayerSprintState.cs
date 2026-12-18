@@ -8,10 +8,15 @@ public class PlayerSprintState : PlayerBaseState
 
     public override void Enter()
     {
+        player.Input.OnJumpPressed += HandleJump;
         player.Animator.CrossFadeInFixedTime("Sprint", 0.1f);
         Debug.Log("sprint state");
     }
 
+    public override void Exit()
+    {
+        player.Input.OnJumpPressed -= HandleJump;
+    }
     public override void Update()
     {
         player.Move(player.SprintSpeed);
@@ -27,5 +32,10 @@ public class PlayerSprintState : PlayerBaseState
             return;
         }
 
+    }
+    
+    private void HandleJump()
+    {
+        if(player.IsGrounded) player.SwitchState(player.JumpState);
     }
 }
